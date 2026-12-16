@@ -54,7 +54,9 @@
 
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   .form-group label { font-size: 13px; font-weight: 600; color: #3c4043; }
-  .form-group input, .rich-textarea {
+  .form-group input[type="text"],
+  .form-group input[type="datetime-local"],
+  .rich-textarea {
     padding: 12px 14px;
     border: 1px solid #dadce0;
     border-radius: 8px;
@@ -63,11 +65,45 @@
     transition: all 0.2s;
     background: #f8f9fa;
   }
-  .form-group input:focus, .rich-textarea:focus {
+  .form-group input[type="text"]:focus,
+  .form-group input[type="datetime-local"]:focus,
+  .rich-textarea:focus {
     outline: none;
     border-color: #1a73e8;
     background: #fff;
     box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
+  }
+
+  /* Checkbox Personalizado en Panel de Control */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .checkbox-group:hover {
+    border-color: #1a73e8;
+    background: #f1f6fe;
+  }
+  .checkbox-group input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #1a73e8;
+    cursor: pointer;
+    margin: 0;
+  }
+  .checkbox-group label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #3c4043;
+    cursor: pointer;
+    margin: 0;
   }
 
   /* Textarea Enriquecido */
@@ -255,8 +291,50 @@
     display: flex; align-items: center; gap: 16px;
     color: #444746; font-size: 12px; flex-shrink: 0; margin-left: 12px;
   }
+  .header-attachment-icon {
+    font-size: 18px;
+    color: #5f6368;
+    transform: rotate(45deg);
+    display: none;
+  }
 
-  .body-text { font-size: 14px; color: #1f1f1f; padding-bottom: 34px; max-width: 900px; }
+  /* Contenedor interno alineado al texto del mensaje (56px por avatar + gap) */
+  .msg-body-container {
+    padding-left: 56px;
+  }
+
+  .body-text { font-size: 14px; color: #1f1f1f; padding-bottom: 24px; max-width: 900px; }
+
+  /* ===== CHIP DE ADJUNTO PDF (Compatible 100% con html2canvas) ===== */
+  .attachment-wrapper {
+    display: none;
+    padding: 4px 0 28px 0;
+  }
+  .pdf-chip {
+    display: flex;
+    align-items: center;
+    width: 268px;
+    height: 40px;
+    padding: 0 12px 0 10px;
+    background-color: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+  }
+  .pdf-icon-svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-right: 10px;
+    display: block;
+  }
+  .pdf-filename-text {
+    font-size: 13px;
+    color: #5f6368;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+    font-family: Roboto, Arial, sans-serif;
+  }
 
   .action-row { display: flex; align-items: center; gap: 12px; padding: 4px 0 32px 0; }
   .action-btn {
@@ -292,7 +370,6 @@
 
       <div class="form-group">
         <label for="input-email">Correo del Remitente</label>
-        <!-- Valor corregido sin espacios -->
         <input type="text" id="input-email" value="israel.lopez@fiscalesotman.com.mx">
       </div>
       
@@ -306,9 +383,13 @@
         <input type="text" id="input-subject" value="COTIZACION // CONSULTORÍA EN EL DESARROLLO DE OBJETIVOS EMPRESARIALES">
       </div>
 
+      <div class="checkbox-group" id="pdf-checkbox-wrapper">
+        <input type="checkbox" id="input-has-pdf">
+        <label for="input-has-pdf">Incluir archivo PDF adjunto (usa el Asunto)</label>
+      </div>
+
       <div class="form-group">
         <label for="input-body">Cuerpo del Mensaje</label>
-        <!-- Contenido limpio por defecto -->
         <div id="input-body" class="rich-textarea" contenteditable="true">
           <p>Hola, Myrna:</p>
           <p>Espero que también estés teniendo una excelente semana.</p>
@@ -415,236 +496,5 @@
                   <div class="to-line">para <span id="preview-recipient">Myrna Aguilar</span> <span class="material-symbols-outlined">arrow_drop_down</span></div>
                 </div>
                 <div class="msg-header-right">
+                  <span class="material-symbols-outlined header-attachment-icon" id="preview-clip">attach_file</span>
                   <span id="preview-time">vie, 8 sep 2023, 9:51 a. m.</span>
-                  <span class="material-symbols-outlined">star</span>
-                  <span class="material-symbols-outlined">add_reaction</span>
-                  <span class="material-symbols-outlined">reply</span>
-                  <span class="material-symbols-outlined">more_vert</span>
-                </div>
-              </div>
-
-              <!-- CONTENEDOR ENRIQUECIDO -->
-              <div class="body-text" id="preview-body">
-                <p>Hola, Myrna:</p>
-                <p>Espero que también estés teniendo una excelente semana.</p>
-                <p>Se integra la información con el alcance, cualquier duda de la cotización quedo atento.</p>
-                <p>Saludos cordiales.</p>
-              </div>
-
-              <div class="action-row">
-                <div class="action-btn"><span class="material-symbols-outlined">reply</span> Responder</div>
-                <div class="action-btn"><span class="material-symbols-outlined">reply_all</span> Responder a todos</div>
-                <div class="action-btn"><span class="material-symbols-outlined">forward</span> Reenviar</div>
-                <div class="action-btn icon-only"><span class="material-symbols-outlined">add_reaction</span></div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Workspace Sidebar Derecha -->
-          <div class="right-sidebar">
-            <span class="material-symbols-outlined workspace-icon" style="color: #1a73e8;">calendar_month</span>
-            <span class="material-symbols-outlined workspace-icon" style="color: #fbbc04;">lightbulb</span>
-            <span class="material-symbols-outlined workspace-icon" style="color: #1e8e3e;">task_alt</span>
-            <span class="material-symbols-outlined workspace-icon" style="color: #1a73e8;">contacts</span>
-            <div class="divider"></div>
-            <span class="material-symbols-outlined workspace-icon">add</span>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const inputName = document.getElementById('input-name');
-    const inputEmail = document.getElementById('input-email');
-    const inputRecipient = document.getElementById('input-recipient');
-    const inputSubject = document.getElementById('input-subject');
-    const inputBody = document.getElementById('input-body');
-    const inputTime = document.getElementById('input-time');
-
-    const previewName = document.getElementById('preview-name');
-    const previewEmail = document.getElementById('preview-email');
-    const previewRecipient = document.getElementById('preview-recipient');
-    const previewSubject = document.getElementById('preview-subject');
-    const previewBody = document.getElementById('preview-body');
-    const previewTime = document.getElementById('preview-time');
-    const previewInitials = document.getElementById('preview-initials');
-    
-    const timeWarning = document.getElementById('time-warning');
-    const downloadBtn = document.getElementById('download-btn');
-    const gmailMockup = document.getElementById('gmail-mockup');
-    const inboxCount = document.getElementById('inbox-count');
-    const totalCount = document.getElementById('total-count');
-
-    window.addEventListener('DOMContentLoaded', () => {
-      // Aleatorio para Recibidos (entre 1 y 200)
-      const randomInbox = Math.floor(Math.random() * (200 - 1 + 1)) + 1;
-      inboxCount.textContent = randomInbox;
-
-      // Aleatorio para Total de Correos
-      const randomTotal = Math.floor(Math.random() * (25000 - 11000 + 1)) + 11000;
-      totalCount.textContent = randomTotal.toLocaleString('es-ES');
-    });
-
-    function getInitials(name) {
-      if (!name) return 'GM';
-      const parts = name.trim().split(' ');
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[1][0]).toUpperCase();
-      }
-      return name.substring(0, 2).toUpperCase();
-    }
-
-    inputName.addEventListener('input', (e) => {
-      const val = e.target.value;
-      previewName.textContent = val;
-      previewInitials.textContent = getInitials(val);
-    });
-
-    // Filtro para destruir los espacios en blanco del email
-    inputEmail.addEventListener('input', (e) => {
-      const val = e.target.value.replace(/\s+/g, '');
-      e.target.value = val; // Actualiza también el input visible
-      previewEmail.textContent = `<${val}>`;
-    });
-
-    inputRecipient.addEventListener('input', (e) => {
-      previewRecipient.textContent = e.target.value;
-    });
-
-    inputSubject.addEventListener('input', (e) => {
-      previewSubject.textContent = e.target.value;
-    });
-
-    inputBody.addEventListener('input', (e) => {
-      previewBody.innerHTML = e.target.innerHTML;
-    });
-
-    // Filtro avanzado al pegar texto en el cuerpo del mensaje
-    inputBody.addEventListener('paste', (e) => {
-      e.preventDefault();
-      const clipboardData = e.clipboardData || window.clipboardData;
-      let htmlData = clipboardData.getData('text/html');
-      
-      if (htmlData) {
-        // Elimina los espacios vacíos justo antes de comas, puntos y dos puntos
-        htmlData = htmlData.replace(/\s+([,.:;])/g, '$1');
-        document.execCommand('insertHTML', false, htmlData);
-      } else {
-        let textData = clipboardData.getData('text/plain');
-        textData = textData.replace(/\s+([,.:;])/g, '$1');
-        let formattedText = textData.split('\n').map(line => `<p>${line}</p>`).join('');
-        document.execCommand('insertHTML', false, formattedText);
-      }
-    });
-
-    function validarFechaHabil(fecha) {
-      const day = fecha.getDay(); 
-      if (day === 0 || day === 6) return false;
-      
-      const hours = fecha.getHours();
-      if (hours < 9 || hours >= 18) return false;
-      
-      const mm = String(fecha.getMonth() + 1).padStart(2, '0');
-      const dd = String(fecha.getDate()).padStart(2, '0');
-      const fechaCorta = `${mm}-${dd}`;
-      
-      const festivosOficiales = ['01-01', '02-05', '03-21', '05-01', '09-16', '10-01', '11-20', '12-25'];
-      if (festivosOficiales.includes(fechaCorta)) return false;
-      
-      return true;
-    }
-
-    function formatearFechaGmail(fecha) {
-      const dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-      const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-      
-      const nombreDia = dias[fecha.getDay()];
-      const numeroDia = fecha.getDate();
-      const nombreMes = meses[fecha.getMonth()];
-      const anio = fecha.getFullYear();
-      
-      let horas = fecha.getHours();
-      const minutos = String(fecha.getMinutes()).padStart(2, '0');
-      const ampm = horas >= 12 ? 'p. m.' : 'a. m.';
-      
-      horas = horas % 12;
-      horas = horas ? horas : 12; 
-      
-      return `${nombreDia}, ${numeroDia} ${nombreMes} ${anio}, ${horas}:${minutos} ${ampm}`;
-    }
-
-    inputTime.addEventListener('input', (e) => {
-      const dateVal = new Date(e.target.value);
-      
-      if (isNaN(dateVal.getTime())) return; 
-
-      if (!validarFechaHabil(dateVal)) {
-        timeWarning.style.display = 'block';
-        downloadBtn.disabled = true;
-      } else {
-        timeWarning.style.display = 'none';
-        downloadBtn.disabled = false;
-        previewTime.textContent = formatearFechaGmail(dateVal);
-      }
-    });
-
-    inputTime.dispatchEvent(new Event('input'));
-
-    downloadBtn.addEventListener('click', () => {
-      if(downloadBtn.disabled) return;
-
-      downloadBtn.innerHTML = '<span class="material-symbols-outlined">hourglass_empty</span> Generando imagen...';
-      downloadBtn.disabled = true;
-
-      document.fonts.ready.then(() => {
-        html2canvas(gmailMockup, {
-          scale: 2, 
-          width: 1366,
-          windowWidth: 1366,
-          useCORS: true,
-          logging: false,
-          onclone: function(clonedDoc) {
-            clonedDoc.body.style.width = '1366px';
-            clonedDoc.body.style.minWidth = '1366px';
-
-            const clonedMockup = clonedDoc.getElementById('gmail-mockup');
-            clonedMockup.style.width = '1366px';
-            clonedMockup.style.minWidth = '1366px'; 
-            clonedMockup.style.maxWidth = '1366px';
-            clonedMockup.style.height = 'auto'; 
-            clonedMockup.style.maxHeight = 'none'; 
-            clonedMockup.style.margin = '0';
-            clonedMockup.style.borderRadius = '0'; 
-            
-            const layout = clonedMockup.querySelector('.layout');
-            if (layout) layout.style.height = 'auto';
-          }
-        }).then(canvas => {
-          const imageURL = canvas.toDataURL('image/png');
-
-          let rawSubject = inputSubject.value;
-          let safeName = rawSubject.replace(/[<>:"/\\|?*\x00-\x1F]/g, '').trim();
-          if (!safeName) safeName = 'mockup-gmail-2024'; 
-
-          const link = document.createElement('a');
-          link.href = imageURL;
-          link.download = safeName + '.png'; 
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-
-          downloadBtn.innerHTML = '<span class="material-symbols-outlined">photo_camera</span> Generar y Descargar Screenshot';
-          downloadBtn.disabled = false;
-        }).catch(err => {
-          console.error("Error al generar la captura:", err);
-          alert("Hubo un error al generar la captura de pantalla.");
-          downloadBtn.innerHTML = '<span class="material-symbols-outlined">photo_camera</span> Generar y Descargar Screenshot';
-          downloadBtn.disabled = false;
-        });
-      });
-    });
-  </script>
-</body>
-</html>

@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador de Mockups de Gmail 2024</title>
-<!-- Importar html2canvas vía CDN -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<!-- Importar Google Material Symbols -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<script src="[https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
+<link rel="stylesheet" href="[https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200](https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200)" />
 <style>
   * { box-sizing: border-box; }
   body {
@@ -27,7 +25,6 @@
     vertical-align: middle;
   }
 
-  /* ===== Estructura Principal ===== */
   .app-container {
     display: flex;
     flex: 1;
@@ -35,7 +32,6 @@
     overflow: hidden;
   }
 
-  /* ===== Panel de Control ===== */
   .control-panel {
     width: 420px;
     background: #ffffff;
@@ -74,8 +70,7 @@
     box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
   }
 
-  /* Checkbox Personalizado en Panel de Control */
-  .checkbox-group {
+  .checkbox-row {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -83,30 +78,23 @@
     background: #f8f9fa;
     border: 1px solid #dadce0;
     border-radius: 8px;
-    cursor: pointer;
-    user-select: none;
-    transition: border-color 0.2s, background 0.2s;
   }
-  .checkbox-group:hover {
-    border-color: #1a73e8;
-    background: #f1f6fe;
-  }
-  .checkbox-group input[type="checkbox"] {
+  .checkbox-row input[type="checkbox"] {
     width: 17px;
     height: 17px;
     accent-color: #1a73e8;
     cursor: pointer;
     margin: 0;
   }
-  .checkbox-group label {
+  .checkbox-row label {
     font-size: 13.5px;
     font-weight: 500;
     color: #3c4043;
     cursor: pointer;
     margin: 0;
+    user-select: none;
   }
 
-  /* Textarea Enriquecido */
   .rich-textarea { min-height: 200px; overflow-y: auto; outline: none; }
   .rich-textarea, .body-text { white-space: normal; word-wrap: break-word; line-height: 1.6; }
   .rich-textarea b, .rich-textarea strong, .body-text b, .body-text strong { font-weight: bold !important; }
@@ -135,7 +123,6 @@
   .download-btn:hover:not(:disabled) { background: #1557b0; }
   .download-btn:disabled { background: #a8c7fa; cursor: not-allowed; }
 
-  /* ===== Contenedor del Preview ===== */
   .preview-container {
     flex: 1;
     overflow-y: auto;
@@ -146,15 +133,13 @@
     padding: 20px;
   }
 
-  /* ===== MOCKUP GMAIL 2024 ===== */
   .gmail-mockup {
     width: 100%;
-    max-width: 1366px; 
+    max-width: 1366px;
     background: #f4f7fc;
     overflow: hidden;
   }
 
-  /* Top bar 2024 */
   .topbar {
     display: flex;
     align-items: center;
@@ -180,7 +165,7 @@
   }
   .search-icon, .tune-icon { padding: 8px; border-radius: 50%; cursor: pointer; color: #444746; }
   .search-bar span.placeholder { flex: 1; color: #444746; font-size: 16px; }
-  
+
   .topbar-right {
     margin-left: auto;
     display: flex;
@@ -207,15 +192,13 @@
     margin-left: 8px;
   }
 
-  /* Layout 2024 */
-  .layout { 
-    display: flex; 
-    padding: 0 16px 16px 0; 
-    gap: 16px; 
+  .layout {
+    display: flex;
+    padding: 0 16px 16px 0;
+    gap: 16px;
     height: calc(100% - 64px);
   }
-  
-  /* Left Sidebar */
+
   .sidebar {
     width: 256px;
     flex-shrink: 0;
@@ -239,13 +222,12 @@
   .nav-item.active .count { color: #001d35; font-weight: 700; }
   .nav-icon { color: #444746; flex-shrink: 0; font-size: 20px; }
   .nav-item.active .nav-icon { color: #001d35; font-variation-settings: 'FILL' 1; }
-  
+
   .labels-header {
     display: flex; justify-content: space-between; align-items: center;
     padding: 18px 16px 8px 16px; color: #444746; font-size: 14px; font-weight: 500;
   }
 
-  /* Main Floating Container 2024 */
   .main {
     flex: 1;
     min-width: 0;
@@ -286,31 +268,25 @@
   .sender-email { font-size: 12px; color: #5f6368; }
   .to-line { font-size: 12px; color: #5f6368; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
   .to-line .material-symbols-outlined { font-size: 16px; }
-  
+
   .msg-header-right {
     display: flex; align-items: center; gap: 16px;
     color: #444746; font-size: 12px; flex-shrink: 0; margin-left: 12px;
   }
-  .header-attachment-icon {
+  .header-clip {
     font-size: 18px;
     color: #5f6368;
-    transform: rotate(45deg);
     display: none;
-  }
-
-  /* Contenedor interno alineado al texto del mensaje (56px por avatar + gap) */
-  .msg-body-container {
-    padding-left: 56px;
   }
 
   .body-text { font-size: 14px; color: #1f1f1f; padding-bottom: 24px; max-width: 900px; }
 
-  /* ===== CHIP DE ADJUNTO PDF (Compatible 100% con html2canvas) ===== */
-  .attachment-wrapper {
+  /* Chip PDF compatible con html2canvas */
+  .attachment-area {
     display: none;
-    padding: 4px 0 28px 0;
+    padding: 0 0 28px 0;
   }
-  .pdf-chip {
+  .pdf-pill {
     display: flex;
     align-items: center;
     width: 268px;
@@ -320,18 +296,18 @@
     border: 1px solid #dadce0;
     border-radius: 8px;
   }
-  .pdf-icon-svg {
+  .pdf-svg-badge {
     width: 22px;
     height: 22px;
     flex-shrink: 0;
     margin-right: 10px;
     display: block;
   }
-  .pdf-filename-text {
+  .pdf-label-text {
     font-size: 13px;
     color: #5f6368;
     font-weight: 400;
-    line-height: 18px;
+    line-height: 20px;
     white-space: nowrap;
     font-family: Roboto, Arial, sans-serif;
   }
@@ -345,7 +321,6 @@
   .action-btn.icon-only { padding: 8px; border-radius: 50%; }
   .action-btn .material-symbols-outlined { font-size: 18px; color: #444746; }
 
-  /* Right Sidebar (Google Workspace Icons) */
   .right-sidebar {
     width: 48px; flex-shrink: 0;
     display: flex; flex-direction: column; align-items: center; gap: 24px;
@@ -353,7 +328,6 @@
   }
   .workspace-icon { width: 20px; height: 20px; font-size: 20px; color: #444746; }
   .divider { width: 20px; height: 1px; background: #dadce0; }
-
 </style>
 </head>
 <body>
@@ -372,7 +346,7 @@
         <label for="input-email">Correo del Remitente</label>
         <input type="text" id="input-email" value="israel.lopez@fiscalesotman.com.mx">
       </div>
-      
+
       <div class="form-group">
         <label for="input-recipient">Nombre del Destinatario</label>
         <input type="text" id="input-recipient" value="Myrna Aguilar">
@@ -383,7 +357,7 @@
         <input type="text" id="input-subject" value="COTIZACION // CONSULTORÍA EN EL DESARROLLO DE OBJETIVOS EMPRESARIALES">
       </div>
 
-      <div class="checkbox-group" id="pdf-checkbox-wrapper">
+      <div class="checkbox-row">
         <input type="checkbox" id="input-has-pdf">
         <label for="input-has-pdf">Incluir archivo PDF adjunto (usa el Asunto)</label>
       </div>
@@ -411,14 +385,13 @@
       </button>
     </div>
 
-    <!-- Vista Previa -->
     <div class="preview-container">
       <div class="gmail-mockup" id="gmail-mockup">
-        
+
         <div class="topbar">
           <span class="material-symbols-outlined menu-icon">menu</span>
           <div class="logo">
-            <svg width="34" height="26" viewBox="0 0 48 36" xmlns="http://www.w3.org/2000/svg">
+            <svg width="34" height="26" viewBox="0 0 48 36" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
               <rect x="1" y="1" width="46" height="34" rx="5" fill="#ffffff"/>
               <path d="M7 27 L7 10" stroke="#4285F4" stroke-width="7" stroke-linecap="round" fill="none"/>
               <path d="M7 10 L24 22" stroke="#EA4335" stroke-width="7" stroke-linecap="round" fill="none"/>
@@ -450,7 +423,7 @@
             <div class="nav-item"><span class="material-symbols-outlined nav-icon">send</span> Enviados</div>
             <div class="nav-item"><span class="material-symbols-outlined nav-icon">drafts</span> Borradores</div>
             <div class="nav-item"><span class="material-symbols-outlined nav-icon">expand_more</span> Más</div>
-            
+
             <div class="labels-header">
               <span>Etiquetas</span>
               <span class="material-symbols-outlined" style="font-size: 18px; cursor: pointer;">add</span>
@@ -496,5 +469,9 @@
                   <div class="to-line">para <span id="preview-recipient">Myrna Aguilar</span> <span class="material-symbols-outlined">arrow_drop_down</span></div>
                 </div>
                 <div class="msg-header-right">
-                  <span class="material-symbols-outlined header-attachment-icon" id="preview-clip">attach_file</span>
+                  <span class="material-symbols-outlined header-clip" id="preview-clip">attach_file</span>
                   <span id="preview-time">vie, 8 sep 2023, 9:51 a. m.</span>
+                  <span class="material-symbols-outlined">star</span>
+                  <span class="material-symbols-outlined">add_reaction</span>
+                  <span class="material-symbols-outlined">reply</span>
+                  <span class="material-symbols-outlined">
